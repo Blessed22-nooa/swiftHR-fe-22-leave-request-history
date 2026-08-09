@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftHR - Leave Request History</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="leavehistory.css">
+</head>
+
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" id="hamburgerBtn"><i class="fa-solid fa-bars"></i></button>
+      <div class="brand-logo">SwiftHR</div>
+    </div>
+    <div class="topbar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search">
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn"><i class="fa-regular fa-envelope"></i><span class="icon-badge">5</span></button>
+      <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+      <img src="https://i.pravatar.cc/40?img=68" class="topbar-avatar" alt="profile">
+    </div>
+  </div>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+
+    <!-- ===== SIDEBAR ===== -->
+    <nav class="sidebar" id="sidebar">
+
+      <div class="sidebar-header">
+        <i class="fa-solid fa-table-cells-large"></i>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title" data-bs-toggle="collapse" data-bs-target="#collapseUsers" aria-expanded="false">
+          <span class="left"><i class="fa-regular fa-user icon-left"></i>Users</span>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="collapse" id="collapseUsers">
+          <ul class="nav-sublist">
+            <li><a href="#">Users</a></li>
+            <li><a href="#">Roles</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title" data-bs-toggle="collapse" data-bs-target="#collapseEmployees"
+          aria-expanded="true">
+          <span class="left"><i class="fa-solid fa-user-group icon-left"></i>Employees</span>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="collapse show" id="collapseEmployees">
+          <ul class="nav-sublist">
+            <li><a href="#">All Employees</a></li>
+            <li><a href="#">Attendance</a></li>
+            <li><a href="leaves.html" class="active">Leaves</a></li>
+            <li><a href="#">Performance Tracking</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title" data-bs-toggle="collapse" data-bs-target="#collapseCv" aria-expanded="false">
+          <span class="left"><i class="fa-regular fa-file-lines icon-left"></i>Cv Screening &amp; Shortlist</span>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="collapse" id="collapseCv">
+          <ul class="nav-sublist">
+            <li><a href="#">Job Application Tracking</a></li>
+            <li><a href="#">AI Driven Cv Screening</a></li>
+            <li><a href="#">All Candidates</a></li>
+            <li><a href="#">Shortlist Candidates</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title" data-bs-toggle="collapse" data-bs-target="#collapseInterview"
+          aria-expanded="false">
+          <span class="left"><i class="fa-solid fa-people-arrows icon-left"></i>Interview</span>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="collapse" id="collapseInterview">
+          <ul class="nav-sublist">
+            <li><a href="#">Schedule</a></li>
+            <li><a href="#">Rating</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title" data-bs-toggle="collapse" data-bs-target="#collapsePerf" aria-expanded="false">
+          <span class="left"><i class="fa-solid fa-chart-simple icon-left"></i>Performance Tracking</span>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="collapse" id="collapsePerf">
+          <ul class="nav-sublist">
+            <li><a href="#">Track Performance</a></li>
+            <li><a href="#">View Insight</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a href="#" class="nav-single"><i class="fa-solid fa-chart-pie"></i>Report</a>
+      <a href="#" class="nav-single"><i class="fa-solid fa-bullhorn"></i>Communication</a>
+
+      <div class="nav-section">
+        <div class="nav-section-title" data-bs-toggle="collapse" data-bs-target="#collapseSettings"
+          aria-expanded="false">
+          <span class="left"><i class="fa-solid fa-gear icon-left"></i>Settings</span>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="collapse" id="collapseSettings">
+          <ul class="nav-sublist">
+            <li><a href="#">Company Details</a></li>
+            <li><a href="#">Letter Templates</a></li>
+            <li><a href="#">Email Templates</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+      <div class="page-title">Leave Request History</div>
+
+      <div class="card-panel">
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="form-control" placeholder="Search employee...">
+          </div>
+          <button class="btn-filter"><i class="fa-solid fa-sliders me-1"></i> Filter</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Days</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="leaveTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-row">
+          <div class="showing-text">Showing 1 to 8 out of 8 records</div>
+          <div class="d-flex gap-2">
+            <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title fw-semibold">Cancel Leave Request</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" style="color:var(--text-muted);font-size:14.5px;">
+            Are you sure you want to cancel this leave request? This action cannot be undone.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Keep Request</button>
+          <button type="button" class="btn text-white" id="confirmCancelBtn" style="background:#D0342C;">Yes,
+            Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="leavehistory.js"></script>
+
+</body>
+
+</html>
